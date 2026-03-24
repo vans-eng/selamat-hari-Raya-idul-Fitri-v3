@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Selamat Hari Raya Idul Fitri - Irfan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a2f28 0%, #1b7a64 50%, #0e4d3e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background pattern ketupat dan bintang */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-pattern .ketupat-bg {
+            position: absolute;
+            font-size: 60px;
+            opacity: 0.08;
+            color: #ffdd99;
+            animation: rotateSlow 30s infinite linear;
+        }
+
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(10deg); }
+        }
+
+        /* Kartu Utama dengan efek glassmorphism */
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 70px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 215, 0, 0.3);
+            overflow: hidden;
+            text-align: center;
+            padding: 40px 30px 50px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 50px 90px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Ornamen Ketupat Atas Lebih Artistik */
+        .ornament-top {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .ketupat-art {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(145deg, #e6b422, #c49a2b);
+            position: relative;
+            transform: rotate(45deg);
+            border-radius: 12px 0 12px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .ketupat-art:nth-child(2) {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #f3cd5a, #daa520);
+        }
+
+        .ketupat-art:before,
+        .ketupat-art:after {
+            content: "";
+            position: absolute;
+            background: rgba(255, 245, 190, 0.9);
+        }
+
+        .ketupat-art:before {
+            width: 70%;
+            height: 5px;
+            top: 50%;
+            left: 15%;
+            transform: translateY(-50%);
+            border-radius: 3px;
+        }
+
+        .ketupat-art:after {
+            width: 5px;
+            height: 70%;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        /* Ilustrasi Bulan dan Bintang */
+        .celestial {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 15px 0 10px;
+        }
+
+        .moon {
+            font-size: 85px;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.2));
+            animation: moonGlow 3s ease-in-out infinite alternate;
+        }
+
+        .stars {
+            font-size: 32px;
+            animation: starTwinkle 1.8s infinite alternate;
+        }
+
+        @keyframes moonGlow {
+            0% { text-shadow: 0 0 5px #ffd966, filter: drop-shadow(0 0 2px gold); opacity: 0.9;}
+            100% { text-shadow: 0 0 20px #ffec9e, filter: drop-shadow(0 0 12px #ffbb33); opacity: 1;}
+        }
+
+        @keyframes starTwinkle {
+            0% { opacity: 0.5; transform: scale(0.9);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+
+        /* Teks Utama */
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #1e5a48, #2c8e70);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 15px 0 5px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .arabic {
+            font-family: 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+            font-size: 2.1rem;
+            color: #c28a2c;
+            margin: 20px 0 15px;
+            line-height: 1.4;
+            font-weight: 500;
+            background: linear-gradient(145deg, #fff9e8, #fff2df);
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 80px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        /* Nama Pengucap dengan style elegan */
+        .pengucap {
+            margin: 20px 0 10px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #b8631a;
+            background: linear-gradient(120deg, #fceabb, #f8d48c);
+            display: inline-block;
+            padding: 8px 30px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .pengucap span {
+            font-size: 1.9rem;
+            margin-right: 8px;
+        }
+
+        .mohon-maaf {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e6b55;
+            margin: 20px 0 12px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .message-detail {
+            font-size: 1.1rem;
+            color: #2d4a3c;
+            line-height: 1.7;
+            margin: 15px 0 20px;
+            padding: 0 15px;
+            font-weight: 500;
+            background: #fef7e8;
+            border-radius: 60px;
+            padding: 18px 20px;
+        }
+
+        /* Tombol dengan efek modern */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin: 25px 0 20px;
+        }
+
+        .btn {
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #f0c45a;
+            color: #2c5a42;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+        }
+
+        .btn i {
+            font-style: normal;
+            font-size: 1.2rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            background: #ffda7c;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0px);
+        }
+
+        .btn-secondary {
+            background: #dabb7c;
+            color: #2f4f3a;
+        }
+
+        .btn-secondary:hover {
+            background: #e7ce98;
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, #f5cd6d, #f0b84d);
+            border: none;
+        }
+
+        /* Area ucapan dinamis */
+        .dynamic-card {
+            background: linear-gradient(115deg, #fff6e6, #fffae9);
+            border-radius: 48px;
+            padding: 20px 18px;
+            margin: 20px 0 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #a7672a;
+            border-left: 7px solid #f3b33d;
+            transition: all 0.3s ease;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+
+        /* Efek ketupat berkilau */
+        .glitter {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, gold, #ffaa33);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            animation: glitterFade 1s ease-out forwards;
+        }
+
+        @keyframes glitterFade {
+            0% { transform: scale(0); opacity: 0.8; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Kembang api modern */
+        .firework-burst {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #ffcc44, #ff9933);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            animation: blast 0.9s ease-out forwards;
+        }
+
+        @keyframes blast {
+            0% { transform: scale(0.2); opacity: 1; }
+            100% { transform: scale(3.5); opacity: 0; }
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #8db89c;
+            border-top: 1px solid #f0e5cd;
+            padding-top: 22px;
+            font-style: italic;
+        }
+
+        @media (max-width: 550px) {
+            .card {
+                padding: 25px 18px 40px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .arabic {
+                font-size: 1.4rem;
+                padding: 8px 15px;
+            }
+            .pengucap {
+                font-size: 1.3rem;
+                padding: 6px 20px;
+            }
+            .pengucap span {
+                font-size: 1.5rem;
+            }
+            .mohon-maaf {
+                font-size: 1.4rem;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            .ketupat-art {
+                width: 45px;
+                height: 45px;
+            }
+            .ketupat-art:nth-child(2) {
+                width: 55px;
+                height: 55px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-pattern" id="bgPattern"></div>
+
+<div class="card">
+    <div class="ornament-top">
+        <div class="ketupat-art"></div>
+        <div class="ketupat-art"></div>
+        <div class="ketupat-art"></div>
+    </div>
+
+    <div class="celestial">
+        <div class="moon">🌙☪️</div>
+        <div class="stars">✨⭐✨</div>
+    </div>
+
+    <h1>Selamat Hari Raya Idul Fitri</h1>
+    <h1 style="font-size: 1.8rem; margin-top: -8px;">1447 H / 2026 M</h1>
+
+    <div class="arabic">
+        تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ
+    </div>
+
+    <!-- Nama Irfan tampil elegan -->
+    <div class="pengucap">
+        <span>🤲</span> dari Irfan <span>🤲</span>
+    </div>
+
+    <div class="mohon-maaf">
+        Minal Aidzin Wal Faizin
+    </div>
+
+    <div class="message-detail">
+        ✨ Dengan penuh kerendahan hati, saya menyampaikan permohonan maaf<br>
+        atas segala kesalahan yang disengaja maupun tidak disengaja. ✨
+    </div>
+
+    <div class="button-group">
+        <button class="btn btn-glow" id="ucapanBtn">🌸 Kirim Ucapan Spesial 🌸</button>
+        <button class="btn btn-secondary" id="doaBtn">🕌 Doa & Cahaya 🕌</button>
+        <button class="btn" id="fireworkBtn">🎆 Pancarkan Berkah 🎆</button>
+    </div>
+
+    <div class="dynamic-card" id="dynamicMsg">
+        💚 Klik tombol di atas untuk menerima ucapan hangat dari saya 💚
+    </div>
+
+    <div class="footer">
+        🌙 "Mohon maaf lahir dan batin, semoga kita semua kembali fitri." 🌙
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Koleksi ucapan dengan nama Irfan terselip nuansa personal
+        const specialMessages = [
+            "🌷 Assalamu'alaikum warahmatullahi wabarakatuh! 🌷<br> saya mengucapkan: Mohon maaf lahir dan batin, semoga hati kita kembali suci.",
+            "🍃✨ Dari Irfan: Taqabbalallahu minna wa minkum. Semoga Allah menerima amal ibadah kita dan memberi maaf atas segala khilaf.",
+            "💫 Minal aidzin wal faizin, sahabat! saya memohon maaf yang sebesar-besarnya jika pernah berbuat salah. Selamat Idul Fitri! 💫",
+            "🏮 Dengan tulus, saya mengucapkan selamat Idul Fitri. Maafkan segala salah dan khilaf, lahir dan batin. 🏮",
+            "🌙✨ Fitri berarti suci. saya berdoa semoga kita semua senantiasa diberi kebahagiaan dan ampunan. Mohon maaf lahir & batin.",
+            "💚 Dari lubuk hati, saya menyampaikan: Mohon maaf jika pernah menyinggung perasaan. Selamat merayakan hari kemenangan! 💚",
+            "🌟 Ketupat dan opor tak sebanding dengan ketulusan maaf.  mohon maaf lahir batin. Selamat Idul Fitri 1447 H! 🌟",
+            "🕌💐 Takbir bergema, hati bersemi. saya mengucapkan mohon maaf lahir dan batin, semoga silaturahmi selalu terjaga."
+        ];
+
+        const dynamicMsgDiv = document.getElementById('dynamicMsg');
+        const ucapanBtn = document.getElementById('ucapanBtn');
+        const doaBtn = document.getElementById('doaBtn');
+        const fireworkBtn = document.getElementById('fireworkBtn');
+
+        // Efek background pattern ketupat
+        function generateBgKetupat() {
+            const bgContainer = document.getElementById('bgPattern');
+            bgContainer.innerHTML = '';
+            for (let i = 0; i < 24; i++) {
+                const ketupat = document.createElement('div');
+                ketupat.className = 'ketupat-bg';
+                ketupat.innerHTML = '⬨';
+                ketupat.style.left = Math.random() * 100 + '%';
+                ketupat.style.top = Math.random() * 100 + '%';
+                ketupat.style.fontSize = (Math.random() * 50 + 30) + 'px';
+                ketupat.style.opacity = Math.random() * 0.12 + 0.03;
+                ketupat.style.animation = `rotateSlow ${Math.random() * 30 + 20}s infinite linear, floatSlow ${Math.random() * 12 + 8}s infinite alternate`;
+                bgContainer.appendChild(ketupat);
+            }
+        }
+        generateBgKetupat();
+
+        // Fungsi menampilkan pesan dengan efek
+        function setDynamicMessage(htmlContent, isDoa = false) {
+            dynamicMsgDiv.style.transition = 'all 0.2s ease';
+            dynamicMsgDiv.style.opacity = '0';
+            dynamicMsgDiv.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                dynamicMsgDiv.innerHTML = htmlContent;
+                if (isDoa) {
+                    dynamicMsgDiv.style.background = "linear-gradient(115deg, #fff1e0, #fff7e6)";
+                    dynamicMsgDiv.style.borderLeftColor = "#f0a34b";
+                } else {
+                    dynamicMsgDiv.style.background = "linear-gradient(115deg, #fff6e6, #fffae9)";
+                    dynamicMsgDiv.style.borderLeftColor = "#f3b33d";
+                }
+                dynamicMsgDiv.style.opacity = '1';
+                dynamicMsgDiv.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // Ucapan random
+        function showRandomUcapan() {
+            const randomIndex = Math.floor(Math.random() * specialMessages.length);
+            setDynamicMessage(specialMessages[randomIndex], false);
+            // tambah glitter kecil
+            createGlitterEffect(20);
+        }
+
+        // Doa khusus
+        function showDoaMessage() {
+            const doaText = "🤲🤲<br> <strong>“Allahumma taqabbal minna shiyamana wa qiyamana, wa a’idna bil ‘id ‘idha mubarak.”</strong><br> Ya Allah, terimalah puasa dan shalat malam kami, dan kembalikan kami dengan hari raya yang penuh berkah. <br> — Irfan memohon maaf lahir dan batin, semoga doa kita diijabah. 🤲🤲";
+            setDynamicMessage(doaText, true);
+            createGlitterEffect(25);
+        }
+
+        // efek glitter kecil
+        function createGlitterEffect(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const glitter = document.createElement('div');
+                    glitter.classList.add('glitter');
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    glitter.style.left = x + 'px';
+                    glitter.style.top = y + 'px';
+                    document.body.appendChild(glitter);
+                    setTimeout(() => glitter.remove(), 900);
+                }, i * 50);
+            }
+        }
+
+        // Kembang api + pesan meriah
+        function burstFireworksAndMessage() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            for (let i = 0; i < 45; i++) {
+                const offsetX = (Math.random() - 0.5) * 400;
+                const offsetY = (Math.random() - 0.5) * 320;
+                let x = centerX + offsetX;
+                let y = centerY + offsetY - 40;
+                x = Math.min(Math.max(x, 30), window.innerWidth - 30);
+                y = Math.min(Math.max(y, 30), window.innerHeight - 30);
+                setTimeout(() => {
+                    const fire = document.createElement('div');
+                    fire.classList.add('firework-burst');
+                    fire.style.left = x + 'px';
+                    fire.style.top = y + 'px';
+                    const hue = Math.random() * 360;
+                    fire.style.background = `radial-gradient(circle, hsl(${hue}, 100%, 65%), hsl(${hue}, 85%, 55%))`;
+                    document.body.appendChild(fire);
+                    setTimeout(() => fire.remove(), 800);
+                }, i * 55);
+            }
+            setDynamicMessage("🎆✨ Alhamdulillah, semoga berkah Idul Fitri memancarkan rahmat bagi kita semua. Irfan mengucapkan mohon maaf lahir dan batin, selamat hari raya! ✨🎆", false);
+            createGlitterEffect(30);
+        }
+
+        // Event listener tombol
+        ucapanBtn.addEventListener('click', () => {
+            showRandomUcapan();
+            ucapanBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => ucapanBtn.style.transform = '', 150);
+        });
+
+        doaBtn.addEventListener('click', () => {
+            showDoaMessage();
+            doaBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => doaBtn.style.transform = '', 150);
+        });
+
+        fireworkBtn.addEventListener('click', () => {
+            burstFireworksAndMessage();
+            fireworkBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => fireworkBtn.style.transform = '', 200);
+        });
+
+        // Pesan sambutan awal dengan nama Irfan
+        setTimeout(() => {
+            dynamicMsgDiv.innerHTML = "🌙✨ Irfan mengucapkan: Mohon maaf lahir dan batin. Semoga hari raya ini membawa kebahagiaan untuk kita semua. ✨🌙";
+        }, 600);
+    })();
+</script>
+</body>
+</html>
